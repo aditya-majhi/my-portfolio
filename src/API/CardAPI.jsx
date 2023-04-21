@@ -11,7 +11,7 @@ import fitforgeresultPH from '../assets/Fit-Forge/fitforge-Results.jpg'
 
 
 import AibotHome from '../assets/AIBot/AIBot-home.png'
-import AIbotLogin from '../assets/AIBot/AIbot-login.png'
+import AIbotLogin from '../assets/AIBot/AIbot-Login.png'
 import AIbotDash from '../assets/AIBot/AIbot-dashboard.png'
 import AIBotHomePH from '../assets/AIBot/Aibot-Home.jpg'
 import AIBotLoginPH from '../assets/AIBot/Aibot-login.jpg'
