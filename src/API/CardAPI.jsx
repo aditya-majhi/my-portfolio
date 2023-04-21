@@ -14,7 +14,7 @@ import AibotHome from '../assets/AIBot/AIBot-home.png'
 import AIbotLogin from '../assets/AIBot/AIbot-Login.png'
 import AIbotDash from '../assets/AIBot/AIbot-dashboard.png'
 import AIBotHomePH from '../assets/AIBot/Aibot-Home.jpg'
-import AIBotLoginPH from '../assets/AIBot/Aibot-login.jpg'
+import AIBotLoginPH from '../assets/AIBot/AiBot-login.jpg'
 import AIBotDashPH from '../assets/AIBot/AiBot-Dashboard.jpg'
 
 import EKartHome from '../assets/E-Kart/E-Kart-home.png'
