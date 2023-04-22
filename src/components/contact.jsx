@@ -8,7 +8,7 @@ import { SiGmail } from 'react-icons/si'
 import { useAnimation, useInView, motion } from 'framer-motion'
 import { useEffect } from 'react'
 
-const Contact = () => {
+const Contact = (props) => {
 
   const form = useRef();
   const [send, setSend] = useState(false);
@@ -21,11 +21,15 @@ const Contact = () => {
         setSend(true);
         setTimeout(() => {
           setSend(false) ;
-        }, 5000) ;
+        }, 1300) ;
       }, (error) => {
         console.log(error.text);
       });
   };
+
+  useEffect(() => {
+    props.func(send) ;
+  }, [send]) ;
 
   const ref = useRef(null);
   const isInView = useInView(ref, { amount: 0.3, once: true });
@@ -83,9 +87,6 @@ const Contact = () => {
       offset={4}
     >
       <div className='w-[100vw] h-[100vh]' id='contacts' ref={ref}>
-      <div className='absolute w-full px-2 py-2 bg-white z-50'>
-
-      </div>
         <section className="relative z-10 overflow-hidden py-8 lg:py-10">
           <div className="container mx-auto">
             <div className="flex flex-col sm:flex-row items-center lg:justify-between w-full h-full">

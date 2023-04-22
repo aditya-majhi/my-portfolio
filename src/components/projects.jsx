@@ -182,7 +182,7 @@ const Projects = () => {
                   {
                     cardAPI[projectNum].lap_images.map((items, index) => {
                       return (
-                        <BsFillCircleFill className='text-xs' style={{ color: `${imgNum == index ? '#09082E' : 'gray'}` }} />
+                        <BsFillCircleFill key={index} className='text-xs' style={{ color: `${imgNum == index ? '#09082E' : 'gray'}` }} />
                       )
                     })
                   }

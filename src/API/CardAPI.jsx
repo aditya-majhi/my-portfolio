@@ -89,6 +89,7 @@ const js = <>
 
 const cardAPI = [
     {
+        key: 1,
         lap_images: [fitforgeHome, fitforgeGoal, fitforgeDetails, fitforgereq, fitforgeresult],
         phn_images: [fitforgeHomePH, fitforgeGoalPH, fitforgeDetailsPH, fitforgereqPH, fitforgeresultPH],
         logos: [ react, tailwind, openai, reactrouter ],
@@ -98,6 +99,7 @@ const cardAPI = [
         link: 'https://fitforge.me/'
     },
     {
+        key: 2,
         lap_images: [AibotHome, AIbotLogin, AIbotDash],
         phn_images: [AIBotHomePH, AIBotLoginPH, AIBotDashPH],
         logos: [react, tailwind, openai, firebase ],
@@ -107,6 +109,7 @@ const cardAPI = [
         link: 'https://webautomation.in/'
     },
     {
+        key: 3,
         lap_images: [EKartHome, EKartProd, EKartAbout, EKartCart, EKartLogin, EKartContact],
         phn_images: [EKartHomePH, EKartProdPH, EKartAboutPH, EKartCartPH, EKartLoginPH, EKartContactPH],
         logos: [react, tailwind, redux, reactrouter],
@@ -116,6 +119,7 @@ const cardAPI = [
         link: 'https://aditya-majhi.github.io/E-com-App/'
     },
     {
+        key: 4,
         lap_images: [WeatherApp],
         phn_images: [WeatherAppPH],
         logos: [react, tailwind],
@@ -125,6 +129,7 @@ const cardAPI = [
         link: 'https://aditya-majhi.github.io/weather-app/'
     },
     {
+        key: 5,
         lap_images: [SimonGameStart, SimonGameOver],
         phn_images: [SimonGameStartPH, SimonGameOverPH],
         logos: [html, css, js],
@@ -134,6 +139,7 @@ const cardAPI = [
         link: 'https://aditya-majhi.github.io/Simon-Game/'
     },
     {
+        key: 6,
         lap_images: [FoodCentralHome, FoodCentralMenu, FoodCentralAbout, FoodCentralContact],
         phn_images: [FoodCentralHomePH, FoodCentralMenuPH, FoodCentralAboutPH, FoodCentralContactPH],
         logos: [html, css],
