@@ -19,7 +19,7 @@ function App() {
 
   return (
     <>
-      {send && <Notification />}
+      {send && <Notification /> }
       <Navbar />
       <Parallax 
         className="no-scrollbar scroll-smooth"
