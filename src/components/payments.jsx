@@ -71,7 +71,7 @@ const Payments = () => {
                 />
                 <PayPalScriptProvider
                     options={{
-                        "client-id": "ASBKFWmzXhVGGX4U_YxVDPRE7BBGJWvX3nWO0PU5zjCGs1J5A_hQ0BCiBm_JncyVw8l2H1MLWPh5Kvy8",
+                        "client-id": "AdptUAmab1EG3qt6P7HhW5hTr2hZkjlm4cTAiy_pHEsVd3xYaTm7iV8xvwLyh9IC7XxXifOQ246YHrYW",
                         components: "buttons",
                         currency: "USD"
                     }}
