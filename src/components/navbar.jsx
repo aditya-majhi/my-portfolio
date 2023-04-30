@@ -49,6 +49,9 @@ const Navbar = () => {
                         <a href='#contacts' className='cursor-pointer hover:text-orange-400'>
                             Contact
                         </a>
+                        <a href='https://drive.google.com/file/d/1H_t88ry8WuyqA-d53kpmM1TpsAipA3H7/view?pli=1' rel='noopener' target='_blank' className='cursor-pointer hover:text-orange-400'>
+                            <button className='text-[14px] bg-gray-200 px-3 py-1 font-bold rounded-sm text-black'>Resume</button>
+                        </a>
                     </ul>
                 </div>
             </nav>
@@ -69,20 +72,24 @@ const Navbar = () => {
                             </div>
                         </motion.div>
                         <ul className='text-lg my-6 space-y-3 font-semibold flex flex-col font-roboto'>
-                            <a className='cursor-pointer' href='#main'>
+                            <a className='cursor-pointer hover:text-orange-400' href='#main'>
                                 Intro
                             </a>
-                            <a className='cursor-pointer' href='#about'>
+                            <a className='cursor-pointer hover:text-orange-400' href='#about'>
                                 About
                             </a>
-                            <a className="cursor-pointer" href='#services'>
+                            <a className="cursor-pointer hover:text-orange-400" href='#services'>
                                 Services
                             </a>
-                            <a className='cursor-pointer' href='#projects'>
+                            <a className='cursor-pointer hover:text-orange-400' href='#projects'>
                                 Projects
                             </a>
-                            <a className='cursor-pointer' href='#contacts'>
+                            <a className='cursor-pointer hover:text-orange-400' href='#contacts'>
                                 Contact
+                            </a>
+                            <a href='https://drive.google.com/file/d/1H_t88ry8WuyqA-d53kpmM1TpsAipA3H7/view?pli=1'     className='cursor-pointer hover:text-orange-400' rel='noopener' target='_blank'
+                            >
+                                <button className='bg-[#09082E] px-3 py-1 font-bold rounded-[3px] text-gray-200'>Resume</button>
                             </a>
                         </ul>
                     </motion.aside>

@@ -4,7 +4,7 @@ import emailjs from '@emailjs/browser';
 import { MdLocationPin } from 'react-icons/md'
 import { BsTelephoneFill } from 'react-icons/bs'
 import { FaInstagram, FaTwitter, FaLinkedin, FaGithub } from 'react-icons/fa'
-import { SiGmail } from 'react-icons/si'
+import { SiGmail, SiHashnode } from 'react-icons/si'
 import { useAnimation, useInView, motion } from 'framer-motion'
 import { useEffect } from 'react'
 
@@ -154,6 +154,7 @@ const Contact = (props) => {
                   <p className='hidden ml-2 sm:block text-'>My Socials:</p>
                   <a href='https://github.com/aditya-majhi' rel='noopener' target='_blank'><FaGithub className='hover:text-gray-400 hover:cursor-pointer' /></a>
                   <a href='https://twitter.com/1Adityamajhi' rel='noopener' target='_blank'><FaTwitter className='hover:text-sky-500 hover:cursor-pointer' /></a>
+                  <a href='https://developeradi.hashnode.dev/' rel='noopener' target='_blank'><SiHashnode className='hover:text-[#1338BE] hover:cursor-pointer'/></a>
                   <a href='https://www.linkedin.com/in/aditya-majhi-936674220' rel='noopener' target='_blank'><FaLinkedin className='hover:text-blue-600 hover:cursor-pointer rounded-sm hover:bg-white' /></a>
                   <a><FaInstagram className='hover:text-pink-500 hover:cursor-pointer' /></a>
                 </motion.div>

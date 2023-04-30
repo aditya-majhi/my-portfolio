@@ -4,6 +4,7 @@ import BgCard1 from '../assets/circle.png'
 import BgCard2 from '../assets/blob.png'
 import { AiOutlineCheckCircle } from 'react-icons/ai'
 import { useInView, useAnimation, motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 
 const Services = () => {
 
@@ -93,7 +94,7 @@ const Services = () => {
           animate={animateSection}
         >
           <p className='text-center text-sm mt-3 font-roboto font-semibold'>Already got your website? You can Pay here..</p>
-          <button className='bg-blue-800 text-white mt-2 w-1/2 py-0.5 font-bold font-rubik rounded-sm hover:bg-blue-900'>PAY</button>
+          <Link to='/my-portfolio/payments' className='bg-blue-800 text-white mt-2 w-1/2 py-0.5 text-center font-bold font-rubik rounded-sm hover:bg-blue-900'>PAY</Link>
         </motion.div>
       </div>
     </ParallaxLayer>
