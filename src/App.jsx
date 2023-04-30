@@ -8,8 +8,8 @@ function App() {
   return (
     <>
       <Routes>
-        <Route path="/my-portfolio" element={<Mainpage />}/>
-        <Route path="/my-portfolio/payments" element={<Payments />}/>
+        <Route path="/" element={<Mainpage />}/>
+        <Route path="/payments" element={<Payments />}/>
       </Routes>
     </>
   )
