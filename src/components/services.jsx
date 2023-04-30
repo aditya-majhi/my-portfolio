@@ -94,7 +94,7 @@ const Services = () => {
           animate={animateSection}
         >
           <p className='text-center text-sm mt-3 font-roboto font-semibold'>Already got your website? You can Pay here..</p>
-          <Link to='/my-portfolio/payments' className='bg-blue-800 text-white mt-2 w-1/2 py-0.5 text-center font-bold font-rubik rounded-sm hover:bg-blue-900'>PAY</Link>
+          <Link to='#payments' className='bg-blue-800 text-white mt-2 w-1/2 py-0.5 text-center font-bold font-rubik rounded-sm hover:bg-blue-900'>PAY</Link>
         </motion.div>
       </div>
     </ParallaxLayer>
