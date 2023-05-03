@@ -26,6 +26,7 @@
     "react-dom": "^18.2.0",
     "react-icons": "^4.8.0",
     "react-router-dom": "^6.11.0",
+    "react-router-hash-link": "^2.4.3",
     "react-scroll": "^1.8.9",
     "tailwind-scrollbar": "^3.0.0"
   },

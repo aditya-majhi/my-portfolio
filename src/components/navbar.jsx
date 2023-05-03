@@ -4,6 +4,7 @@ import logo from '../assets/logo.png'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { motion } from 'framer-motion'
+import { HashLink as Link } from 'react-router-hash-link'
 
 const Navbar = () => {
 
@@ -34,24 +35,24 @@ const Navbar = () => {
                 </div>
                 <div className='flex space-x-2.5 lg:space-x-4 mr-3'>
                     <ul className='hidden sm:flex space-x-5 items-center font-semibold font-roboto text-gray-300'>
-                        <a href='#main' className='cursor-pointer hover:text-orange-400'>
+                        <Link to='#main' className='cursor-pointer hover:text-orange-400'>
                             Intro
-                        </a>
-                        <a href='#about' className='cursor-pointer hover:text-orange-400'>
+                        </Link>
+                        <Link to='#about' className='cursor-pointer hover:text-orange-400'>
                             About
-                        </a>
-                        <a href='#services' className="cursor-pointer hover:text-orange-400">
+                        </Link>
+                        <Link to='#services' className="cursor-pointer hover:text-orange-400">
                             Services
-                        </a>
-                        <a href='#projects' className='cursor-pointer hover:text-orange-400'>
+                        </Link>
+                        <Link to='#projects' className='cursor-pointer hover:text-orange-400'>
                             Projects
-                        </a>
-                        <a href='#contacts' className='cursor-pointer hover:text-orange-400'>
+                        </Link>
+                        <Link to='#contacts' className='cursor-pointer hover:text-orange-400'>
                             Contact
-                        </a>
-                        <a href='https://drive.google.com/file/d/1H_t88ry8WuyqA-d53kpmM1TpsAipA3H7/view?pli=1' rel='noopener' target='_blank' className='cursor-pointer hover:text-orange-400'>
+                        </Link>
+                        <Link to='https://drive.google.com/file/d/1H_t88ry8WuyqA-d53kpmM1TpsAipA3H7/view?pli=1' rel='noopener' target='_blank' className='cursor-pointer hover:text-orange-400'>
                             <button className='text-[14px] bg-gray-200 px-3 py-1 font-bold rounded-sm text-black'>Resume</button>
-                        </a>
+                        </Link>
                     </ul>
                 </div>
             </nav>
@@ -72,25 +73,25 @@ const Navbar = () => {
                             </div>
                         </motion.div>
                         <ul className='text-lg my-6 space-y-3 font-semibold flex flex-col font-roboto'>
-                            <a className='cursor-pointer hover:text-orange-400' href='#main'>
+                            <Link className='cursor-pointer hover:text-orange-400' to='#main'>
                                 Intro
-                            </a>
-                            <a className='cursor-pointer hover:text-orange-400' href='#about'>
+                            </Link>
+                            <Link className='cursor-pointer hover:text-orange-400' to='#about'>
                                 About
-                            </a>
-                            <a className="cursor-pointer hover:text-orange-400" href='#services'>
+                            </Link>
+                            <Link className="cursor-pointer hover:text-orange-400" to='#services'>
                                 Services
-                            </a>
-                            <a className='cursor-pointer hover:text-orange-400' href='#projects'>
+                            </Link>
+                            <Link className='cursor-pointer hover:text-orange-400' to='#projects'>
                                 Projects
-                            </a>
-                            <a className='cursor-pointer hover:text-orange-400' href='#contacts'>
+                            </Link>
+                            <Link className='cursor-pointer hover:text-orange-400' to='#contacts'>
                                 Contact
-                            </a>
-                            <a href='https://drive.google.com/file/d/1H_t88ry8WuyqA-d53kpmM1TpsAipA3H7/view?pli=1'     className='cursor-pointer hover:text-orange-400' rel='noopener' target='_blank'
+                            </Link>
+                            <Link to='https://drive.google.com/file/d/1H_t88ry8WuyqA-d53kpmM1TpsAipA3H7/view?pli=1'     className='cursor-pointer hover:text-orange-400' rel='noopener' target='_blank'
                             >
                                 <button className='bg-[#09082E] px-3 py-1 font-bold rounded-[3px] text-gray-200'>Resume</button>
-                            </a>
+                            </Link>
                         </ul>
                     </motion.aside>
                 </motion.div>}
