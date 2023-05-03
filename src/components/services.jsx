@@ -61,15 +61,21 @@ const Services = () => {
             <h3 className='text-center mt-2 font-semibold sm:text-xl font-rubik tracking-wide'>Web Development</h3>
             <h5 className='font-roboto text-center text-sm sm:text-base'>Single Page Website</h5>
             <hr className='w-[80%] blur-[2px] h-[1px] mx-auto mt-3 border border-black' />
-            <h2 className='font-rubik text-4xl text-center mt-3'>$30<span className='text-xs ml-3'>(Negotiable)</span></h2>
-            <hr className='w-[80%] blur-[2px] h-[1px] mx-auto mt-3 border border-black' />
-            <div className='flex items-center justify-center mt-2 space-x-2'>
+            <div className='flex items-center w-[80%] mx-auto justify-start mt-4 space-x-2'>
               <AiOutlineCheckCircle />
-              <p className='font-roboto text-sm sm:text-base'>Delivered within 10-15 Days</p>
+              <p className='font-roboto text-xs sm:text-sm'>Delivered within 10-15 Days</p>
             </div>
-            <div className='flex items-center justify-center mt-1 space-x-2'>
+            <div className='flex items-center w-[80%] mx-auto justify-start mt-1 space-x-2'>
               <AiOutlineCheckCircle />
-              <p className='font-roboto text-sm sm:text-base'>Professional Design</p>
+              <p className='font-roboto text-xs sm:text-sm'>Full range of Design & Customization</p>
+            </div>
+            <div className='flex items-center w-[80%] mx-auto justify-start mt-1 space-x-2'>
+              <AiOutlineCheckCircle />
+              <p className='font-roboto text-xs sm:text-sm'>Elaborating Ideas in Discussion</p>
+            </div>
+            <div className='flex items-center w-[80%] mx-auto justify-start mt-1 space-x-2'>
+              <AiOutlineCheckCircle />
+              <p className='font-roboto text-xs sm:text-sm'>Reasonable & flexible price for clients</p>
             </div>
           </div>
 
@@ -77,15 +83,21 @@ const Services = () => {
             <h3 className='text-center mt-2 font-semibold sm:text-xl font-rubik tracking-wide'>Web Development</h3>
             <h5 className='font-roboto text-center text-sm sm:text-base'>Multi Page Website</h5>
             <hr className='w-[80%] blur-[2px] h-[1px] mx-auto mt-3 border border-black' />
-            <h2 className='font-rubik text-4xl text-center mt-3'>$50<span className='text-xs ml-3'>(Negotiable)</span></h2>
-            <hr className='w-[80%] blur-[2px] h-[1px] mx-auto mt-3 border border-black' />
-            <div className='flex items-center justify-center mt-2 space-x-2'>
+            <div className='flex items-center w-[80%] mx-auto justify-start mt-4 space-x-2'>
               <AiOutlineCheckCircle />
-              <p className='font-roboto text-sm sm:text-base'>Delivered within 1 month</p>
+              <p className='font-roboto text-xs sm:text-sm'>Delivered within 1 month</p>
             </div>
-            <div className='flex items-center justify-center mt-1 space-x-2'>
+            <div className='flex items-center w-[80%] mx-auto justify-start mt-1 space-x-2'>
               <AiOutlineCheckCircle />
-              <p className='font-roboto text-sm sm:text-base'>Professional Design</p>
+              <p className='font-roboto text-xs sm:text-sm'>Full range of Design & Customiozation</p>
+            </div>
+            <div className='flex items-center w-[80%] mx-auto justify-start mt-1 space-x-2'>
+              <AiOutlineCheckCircle />
+              <p className='font-roboto text-xs sm:text-sm'>Elaborating Ideas in Discussion</p>
+            </div>
+            <div className='flex items-center w-[80%] mx-auto justify-start mt-1 space-x-2'>
+              <AiOutlineCheckCircle />
+              <p className='font-roboto text-xs sm:text-sm'>Reasonable & flexible price for clients</p>
             </div>
           </div>
         </motion.section>

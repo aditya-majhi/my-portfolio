@@ -112,7 +112,7 @@ const Contact = (props) => {
                       <MdLocationPin className='text-xl sm:text-2xl' />
                     </div>
                     <div className="w-full">
-                      <h4 className="text-dark mb-1 md:text-[22px] font-semibold font-rubik text-gray-200">Our Location</h4>
+                      <h4 className="text-dark mb-1 md:text-[22px] font-semibold font-rubik text-gray-200">My Location</h4>
                       <p className="text-body-color sm:text-base font-roboto text-sm text-white">
                         Bhubaneswar,Odisha,India
                       </p>
