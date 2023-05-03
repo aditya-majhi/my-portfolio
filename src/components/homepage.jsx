@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { ParallaxLayer } from '@react-spring/parallax'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons'
+import { HashLink as Link } from 'react-router-hash-link'
 
 const Homepage = (props) => {
 
@@ -42,7 +43,7 @@ const Homepage = (props) => {
               initial={{ x: '-120%' }}
               transition={{ duration: 0.6 }}
             >
-              <a href='#contacts'>Hire Me</a>
+              <Link to='#contacts'>Hire Me</Link>
             </motion.button>
             <motion.button
               className='px-3 py-1 bg-white text-black hover:bg-gray-200 font-semibold rounded-[4px] font-roboto'
@@ -50,7 +51,7 @@ const Homepage = (props) => {
               initial={{ x: '-130%' }}
               transition={{ duration: 0.4 }}
             >
-              <a href='#projects'>Projects</a>
+              <Link to='#projects'>Projects</Link>
               <FontAwesomeIcon icon={faArrowUpRightFromSquare} className='pl-2' />
             </motion.button>
           </div>
