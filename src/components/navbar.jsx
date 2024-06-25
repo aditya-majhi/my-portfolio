@@ -64,7 +64,7 @@ const Navbar = () => {
               Contact
             </Link>
             <Link
-              to="https://docs.google.com/document/d/1vfOqktm3NKlmpA3ZErc6HeQ9z8fMjR0g/edit?usp=sharing&ouid=117918499267504700456&rtpof=true&sd=true"
+              to="https://docs.google.com/document/d/1vfOqktm3NKlmpA3ZErc6HeQ9z8fMjR0g?usp=sharing&ouid=117918499267504700456&rtpof=true&sd=true"
               rel="noopener"
               target="_blank"
               className="cursor-pointer hover:text-orange-400"
@@ -124,7 +124,7 @@ const Navbar = () => {
                 Contact
               </Link>
               <Link
-                to="https://docs.google.com/document/d/1vfOqktm3NKlmpA3ZErc6HeQ9z8fMjR0g/edit?usp=sharing&ouid=117918499267504700456&rtpof=true&sd=true"
+                to="https://docs.google.com/document/d/1vfOqktm3NKlmpA3ZErc6HeQ9z8fMjR0g?usp=sharing&ouid=117918499267504700456&rtpof=true&sd=true"
                 className="cursor-pointer hover:text-orange-400"
                 rel="noopener"
                 target="_blank"
