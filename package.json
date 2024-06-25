@@ -28,6 +28,7 @@
     "react-router-dom": "^6.11.0",
     "react-router-hash-link": "^2.4.3",
     "react-scroll": "^1.8.9",
+    "react-toastify": "^10.0.5",
     "tailwind-scrollbar": "^3.0.0"
   },
   "devDependencies": {
