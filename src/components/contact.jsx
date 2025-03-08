@@ -1,262 +1,188 @@
-import { ParallaxLayer } from "@react-spring/parallax";
-import React, { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
-import { MdLocationPin } from "react-icons/md";
-import { BsTelephoneFill } from "react-icons/bs";
-import { FaInstagram, FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
-import { SiGmail, SiHashnode } from "react-icons/si";
-import { useAnimation, useInView, motion } from "framer-motion";
-import { useEffect } from "react";
+// components/Contact.jsx
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Phone, Mail, MapPin, Send } from "lucide-react";
+import emailjs from "emailjs-com";
 
 const Contact = () => {
-  const form = useRef();
-  const [send, setSend] = useState({
-    success: false,
-    message: "Message send successfully",
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
   });
-  const [show, setShow] = useState(false);
+  const [status, setStatus] = useState("");
 
-  const sendEmail = (e) => {
-    e.preventDefault();
-
-    emailjs
-      .sendForm(
-        "service_ayxijg5",
-        "template_3e3ozrf",
-        form.current,
-        "pSNC5wCYBVuH7dQch"
-      )
-      .then(
-        (result) => {
-          setShow(true);
-          setSend({ success: true, message: "Message send successfully" });
-          setTimeout(() => {
-            setShow(false);
-          }, 1300);
-        },
-        (error) => {
-          console.log(error.text);
-          setShow(true);
-          setSend({ success: false, message: "Something went Wrong!" });
-          setTimeout(() => {
-            setShow(false);
-          }, 1300);
-        }
-      );
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.id]: e.target.value,
+    });
   };
 
-  const ref = useRef(null);
-  const isInView = useInView(ref, { amount: 0.3, once: true });
-  const animateH1 = useAnimation();
-  const animateDiv = useAnimation();
-  const animateForm = useAnimation();
-  const animateLinks = useAnimation();
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setStatus("Sending...");
 
-  useEffect(() => {
-    if (isInView) {
-      animateH1.start({
-        opacity: 1,
-        transition: {
-          duration: 0.5,
-        },
+    // Replace these with your actual EmailJS service/template/user IDs.
+    const serviceID = "service_qrbuoac";
+    const templateID = "template_leopric";
+    const userID = "LBzpr3yC-aSZ9EmCB";
+
+    emailjs
+      .send(serviceID, templateID, formData, userID)
+      .then((response) => {
+        console.log("SUCCESS!", response.status, response.text);
+        setStatus("Message sent successfully!");
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      })
+      .catch((err) => {
+        console.error("FAILED...", err);
+        setStatus("Error sending message.");
       });
-      animateDiv.start({
-        x: 0,
-        transition: {
-          duration: 0.4,
-        },
-      });
-      animateForm.start({
-        x: 0,
-        transition: {
-          duration: 0.4,
-        },
-      });
-      animateLinks.start({
-        y: 0,
-        transition: {
-          duration: 0.6,
-        },
-      });
-    }
-    if (!isInView) {
-      animateH1.start({
-        opacity: 0,
-      });
-      animateDiv.start({
-        x: "-100vw",
-      });
-      animateForm.start({
-        x: "100vw",
-      });
-      animateLinks.start({
-        y: "100vh",
-      });
-    }
-  }, [isInView]);
+  };
 
   return (
-    <ParallaxLayer className="w-[100vw] h-[100vh] bg-[#09082E]" offset={4}>
-      <div className="w-[100vw] h-[100vh]" id="contacts" ref={ref}>
-        <section className="relative z-10 overflow-hidden py-8 lg:py-10">
-          <div className="container mx-auto">
-            <div className="flex flex-col sm:flex-row items-center lg:justify-between w-full h-full">
-              <div className="w-full px-4 lg:w-1/2 xl:w-1/2 flex sm:block justify-between">
-                <div className="mb-4 max-w-[570px] lg:mb-0 flex flex-col">
-                  <motion.span
-                    className="font-merriweather text-2xl sm:text-4xl text-white mb-2 sm:mb-6 block font-bold"
-                    animate={animateH1}
-                  >
-                    Contact Me
-                  </motion.span>
-                  <motion.div
-                    className="mb-2 ml-2 sm:ml-6 flex items-center w-full max-w-[370px]"
-                    animate={animateDiv}
-                  >
-                    <div className="bg-primary text-primary mr-6 flex h-[35px] w-full max-w-[35px] items-center justify-center overflow-hidden rounded bg-gray-200 text-gray-700 sm:h-[45px] sm:max-w-[45px] shadow-md shadow-blue-400">
-                      <MdLocationPin className="text-xl sm:text-2xl" />
-                    </div>
-                    <div className="w-full">
-                      <h4 className="text-dark mb-1 md:text-[22px] font-semibold font-rubik text-gray-200">
-                        My Location
-                      </h4>
-                      <p className="text-body-color sm:text-base font-roboto text-sm text-white">
-                        Bhubaneswar,Odisha,India
-                      </p>
-                    </div>
-                  </motion.div>
-                  <motion.div
-                    className="mb-2 ml-2 sm:ml-6 flex w-full items-center max-w-[370px]"
-                    animate={animateDiv}
-                  >
-                    <div className="bg-primary text-primary mr-6 flex h-[35px] w-full max-w-[35px] items-center justify-center overflow-hidden rounded bg-gray-200 text-gray-700 sm:h-[45px] sm:max-w-[45px] shadow-md shadow-blue-400">
-                      <BsTelephoneFill className="text-xl sm:text-2xl" />
-                    </div>
-                    <div className="w-full">
-                      <h4 className="text-dark mb-1 md:text-[22px] font-semibold font-rubik text-gray-200">
-                        Phone Number
-                      </h4>
-                      <p className="text-body-color sm:text-base font-roboto text-sm text-white">
-                        8260930315
-                      </p>
-                    </div>
-                  </motion.div>
-                  <motion.div
-                    className="mb-2 ml-2 sm:ml-6 flex items-center w-full max-w-[370px]"
-                    animate={animateDiv}
-                  >
-                    <div className="bg-primary text-primary mr-6 flex h-[35px] w-full max-w-[35px] items-center justify-center overflow-hidden rounded bg-gray-200 text-gray-700 sm:h-[45px] sm:max-w-[45px] shadow-md shadow-blue-400">
-                      <SiGmail className="text-xl sm:text-2xl" />
-                    </div>
-                    <div className="w-full">
-                      <h4 className="text-dark mb-1 md:text-[22px] font-semibold font-rubik text-gray-200">
-                        Email Address
-                      </h4>
-                      <p className="text-body-color text-sm sm:text-base font-roboto text-white">
-                        majhi2723@gmail.com
-                      </p>
-                    </div>
-                  </motion.div>
-                </div>
-                <motion.div
-                  className="flex flex-col sm:flex-row items-center justify-end text-white space-y-2 sm:space-y-0 mt-3 ml-4 sm:w-2/3 lg:w-1/2 sm:justify-between sm:text-xl mb-2 sm:space-x-2"
-                  animate={animateLinks}
-                >
-                  <p className="hidden ml-2 sm:block text-">My Socials:</p>
-                  <a
-                    href="https://github.com/aditya-majhi"
-                    rel="noopener"
-                    target="_blank"
-                  >
-                    <FaGithub className="hover:text-gray-400 hover:cursor-pointer" />
-                  </a>
-                  <a
-                    href="https://twitter.com/1Adityamajhi"
-                    rel="noopener"
-                    target="_blank"
-                  >
-                    <FaTwitter className="hover:text-sky-500 hover:cursor-pointer" />
-                  </a>
-                  <a
-                    href="https://developeradi.hashnode.dev/"
-                    rel="noopener"
-                    target="_blank"
-                  >
-                    <SiHashnode className="hover:text-[#1338BE] hover:cursor-pointer" />
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/aditya-majhi-936674220"
-                    rel="noopener"
-                    target="_blank"
-                  >
-                    <FaLinkedin className="hover:text-blue-600 hover:cursor-pointer rounded-sm hover:bg-white" />
-                  </a>
-                  <a>
-                    <FaInstagram className="hover:text-pink-500 hover:cursor-pointer" />
-                  </a>
-                </motion.div>
-              </div>
+    <section id="contact" className="py-20">
+      <div className="container mx-auto px-6">
+        <motion.div
+          className="mb-16 text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
+          <div className="w-20 h-1 bg-blue-500 mx-auto mb-6"></div>
+          <p className="text-gray-400 max-w-2xl mx-auto">
+            Have a project in mind or want to discuss an opportunity? Feel free
+            to reach out.
+          </p>
+        </motion.div>
 
-              <div className="w-full px-4 lg:w-1/2 xl:w-5/12 sm:mt-4">
-                <motion.h1
-                  className="text-xl font-semibold hidden sm:block mt-3 mb-2 uppercase text-white font-merriweather"
-                  animate={animateH1}
-                >
-                  get in touch with me
-                </motion.h1>
-                <motion.div
-                  className="relative rounded-lg bg-white p-4 shadow-blue-900 shadow-lg sm:p-12"
-                  animate={animateForm}
-                >
-                  <form ref={form} onSubmit={sendEmail}>
-                    <div className="mb-2">
-                      <input
-                        type="text"
-                        name="user_name"
-                        placeholder="Your Name"
-                        className="border-[f0f0f0] focus:border-primary w-full rounded border py-2 px-[14px] text-base outline-none focus-visible:shadow-none"
-                      />
-                    </div>
-                    <div className="mb-2">
-                      <input
-                        type="email"
-                        name="user_email"
-                        placeholder="Your Email"
-                        className="border-[f0f0f0] focus:border-primary w-full rounded border py-2 px-[14px] text-base outline-none focus-visible:shadow-none"
-                      />
-                    </div>
-                    <div className="mb-2">
-                      <textarea
-                        rows="6"
-                        name="message"
-                        placeholder="Your Message"
-                        className="border-[f0f0f0] focus:border-primary w-full h-17 resize-none rounded border py-2 px-[14px] text-base outline-none focus-visible:shadow-none"
-                      ></textarea>
-                    </div>
-                    <div>
-                      {show && (
-                        <span
-                          className={`${
-                            send?.success ? "text-green-700" : "text-red-700"
-                          }`}
-                        >
-                          {send?.message}
-                        </span>
-                      )}
-                      <input
-                        type="submit"
-                        className="bg-primary border-primary w-full rounded border p-3 font-merriweather font-bold uppercase bg-gray-400 transition hover:bg-opacity-90"
-                        value="send"
-                      />
-                    </div>
-                  </form>
-                </motion.div>
+        <div className="grid md:grid-cols-2 gap-12">
+          {/* Left Side – Contact Details (if needed) */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="bg-gray-800/80 rounded-xl p-8"
+          >
+            {/* Contact Information can be placed here */}
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-blue-500/20 text-blue-500 rounded-lg flex items-center justify-center">
+                  <Phone size={24} />
+                </div>
+                <div>
+                  <h4 className="text-lg font-medium">Phone</h4>
+                  <p className="text-gray-400">+91 8260930315</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-blue-500/20 text-blue-500 rounded-lg flex items-center justify-center">
+                  <Mail size={24} />
+                </div>
+                <div>
+                  <h4 className="text-lg font-medium">Email</h4>
+                  <p className="text-gray-400">majhi2723@gmail.com</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-blue-500/20 text-blue-500 rounded-lg flex items-center justify-center">
+                  <MapPin size={24} />
+                </div>
+                <div>
+                  <h4 className="text-lg font-medium">Location</h4>
+                  <p className="text-gray-400">Bhubaneswar, Odisha, India</p>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </motion.div>
+
+          {/* Right Side – Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            <h3 className="text-2xl font-bold mb-6">Send Me a Message</h3>
+            <form onSubmit={handleSubmit}>
+              <div className="grid grid-cols-2 gap-6 mb-6">
+                <div>
+                  <label htmlFor="name" className="block text-gray-400 mb-2">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="w-full bg-gray-800/80 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="John Doe"
+                    required
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className="block text-gray-400 mb-2">
+                    Your Email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full bg-gray-800/80 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="john@example.com"
+                    required
+                  />
+                </div>
+              </div>
+              <div className="mb-6">
+                <label htmlFor="subject" className="block text-gray-400 mb-2">
+                  Subject
+                </label>
+                <input
+                  type="text"
+                  id="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  className="w-full bg-gray-800/80 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="Project Inquiry"
+                  required
+                />
+              </div>
+              <div className="mb-6">
+                <label htmlFor="message" className="block text-gray-400 mb-2">
+                  Your Message
+                </label>
+                <textarea
+                  id="message"
+                  rows="6"
+                  value={formData.message}
+                  onChange={handleChange}
+                  className="w-full bg-gray-800/80 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  placeholder="Hello, I'm interested in working with you on..."
+                  required
+                ></textarea>
+              </div>
+              <motion.button
+                type="submit"
+                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium flex items-center gap-2 transition-colors"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Send size={18} />
+                Send Message
+              </motion.button>
+              {status && <p className="mt-4 text-gray-400">{status}</p>}
+            </form>
+          </motion.div>
+        </div>
       </div>
-    </ParallaxLayer>
+    </section>
   );
 };
 

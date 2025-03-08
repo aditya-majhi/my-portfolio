@@ -1,265 +1,297 @@
-import { ParallaxLayer } from '@react-spring/parallax'
-import React, { useEffect, useRef, useState } from 'react'
-import cardAPI from '../API/CardAPI'
-import { MdArrowBackIos, MdArrowForwardIos } from 'react-icons/md'
-import { BsBoxArrowUpRight, BsFillCircleFill } from 'react-icons/bs'
-import { IoIosArrowDroprightCircle, IoIosArrowDropleftCircle, IoLogoGithub } from 'react-icons/io'
-import { useAnimation, useInView, motion } from 'framer-motion'
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ExternalLink,
+  Github,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Laptop,
+  Smartphone,
+} from "lucide-react";
+import cardAPI from "../API/CardAPI"; // Update with the correct path
 
-const Projects = () => {
+const ProjectCard = ({
+  title,
+  about,
+  lap_images,
+  phn_images,
+  logos,
+  githubLink,
+  link,
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [viewMode, setViewMode] = useState("laptop"); // 'laptop' or 'mobile'
 
-  // Animation Constants
-  const ref = useRef(null) ;
-  const boxRef = useRef(null) ;
-  const isInView = useInView(ref, {amount: 0.3, once: true}) ;
-  const boxInView = useInView(boxRef, {amount: .5}) ;
-  const animateH1 = useAnimation() ;
-  const animateIcons = useAnimation() ;
-  const animateSerial = useAnimation() ;
-  const animateDesc = useAnimation() ;
-  const animateBox = useAnimation() ;
-  const animateButton = useAnimation() ;
+  const images = viewMode === "laptop" ? lap_images : phn_images;
 
-  useEffect(() => {
-    if(isInView){
-      animateH1.start({
-        opacity: 1,
-        transition: {
-          duration: 0.7
-        }
-      })
-      animateBox.start({
-        x: 0,
-        transition: {
-          duration: 0.4
-        }
-      })
-      animateButton.start({
-        opacity: 1,
-        transition: {
-          duration: 0.5
-        }
-      })
-    }
-    if(!isInView){
-      animateH1.start({
-        opacity: 0
-      })
-      animateBox.start({
-        x: '-100vw'
-      })
-      animateButton.start({
-        opacity: 0
-      })
-    }
-  }, [isInView]) ;
+  const nextImage = (e) => {
+    e.stopPropagation();
+    setCurrentImageIndex((prev) => (prev + 1) % images.length);
+  };
 
-  useEffect(() => {
-    if(boxInView){
-      animateIcons.start({
-        x: 0,
-        transition: {
-          duration: 0.3
-        }
-      })
-      animateDesc.start({
-        opacity: 1,
-        transition:{
-          duration: 0.5
-        }
-      })
-      animateSerial.start({
-        opacity: 1,
-        transition: {
-          duration: 0.4
-        }
-      })
-    }
-    if(!boxInView){
-      animateIcons.start({
-        x: '-100vw'
-      })
-      animateDesc.start({
-        opacity: 0
-      })
-      animateSerial.start({
-        opacity: 0
-      })
-    }
-  }, [boxInView])
+  const prevImage = (e) => {
+    e.stopPropagation();
+    setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
 
-  const [imgNum, setImgNum] = useState(0);
-  const [projectNum, setProjectNum] = useState(0);
-  const [laptopVer, setLaptopVer] = useState(true);
-
-  function handleNext() {
-    if (imgNum == (cardAPI[projectNum].lap_images.length - 1)) {
-      setImgNum(0);
-    }
-    else {
-      setImgNum((prevVal) => {
-        return prevVal + 1
-      });
-    }
-  }
-
-  function handlePrev() {
-    if (imgNum == 0) {
-      setImgNum(cardAPI[projectNum].lap_images.length - 1);
-    }
-    else {
-      setImgNum((prevVal) => {
-        return prevVal - 1
-      });
-    }
-  }
-
-  function handleProjectNext() {
-    if (projectNum == (cardAPI.length - 1)) {
-      setProjectNum(0);
-    }
-    else {
-      setProjectNum((prevVal) => {
-        return prevVal + 1
-      });
-    }
-  }
-
-  function handleProjectPrev() {
-    if (projectNum == 0) {
-      setProjectNum(3);
-    }
-    else {
-      setProjectNum((prevVal) => {
-        return prevVal - 1
-      });
-    }
-  }
-
-  useEffect(() => {
-    setImgNum(0) ;
-  }, [projectNum])
+  const toggleViewMode = (e) => {
+    e.stopPropagation();
+    setViewMode((prev) => (prev === "laptop" ? "mobile" : "laptop"));
+    setCurrentImageIndex(0); // Reset to first image when switching view modes
+  };
 
   return (
-    <ParallaxLayer
-      className='w-[100vw] h-[100vh]'
-      offset={3}
-      id='projects'
-    >
-      <motion.h1 
-      className='mt-[4%] text-2xl sm:text-4xl ml-[4%] font-bold font-merriweather text-[#09082E]'
-      animate={animateH1}
+    <>
+      <motion.div
+        className="bg-gray-800/80 rounded-xl overflow-hidden cursor-pointer group"
+        whileHover={{ y: -10 }}
+        onClick={() => setIsOpen(true)}
       >
-        My Projects
-      </motion.h1>
-      <div className="flex flex-col h-[98%] w-full items-center" ref={ref}>
-        <div className='flex w-[90%] h-[90%] md:h-[80%] justify-center items-center space-x-3'>
-          <motion.button 
-            className='text-[20px]' 
-            onClick={handleProjectPrev}
-            animate={animateButton}
-          >
-            <IoIosArrowDropleftCircle />
-          </motion.button>
-          <motion.div 
-            className="flex flex-col rounded-lg h-[90%] md:h-[80%] py-4 shadow-xl md:flex-row items-center justify-center my-auto"
-            animate={animateBox}
-            ref={boxRef}
-          >
-            <div className='md:w-[50%] flex flex-col justify-between items-center relative h-[90%]'>
-              <div className='flex flex-col justify-between h-[90%] w-full'>
-                {
-                  laptopVer ? <img className="w-3/4 rounded-md mx-auto shadow-lg"
-                  src={cardAPI[projectNum].lap_images[imgNum]} alt="" /> :
-                  <img className='w-2/5 md:w-1/4 rounded-md mx-auto shadow-lg' src={cardAPI[projectNum].phn_images[imgNum]}/>
-                }
-                <button className='text-white text-[10px] bg-gray-500 rounded-full w-fit px-3 py-0.5 ml-3' onClick={() => { setLaptopVer(!laptopVer) }}>{laptopVer ? 'Laptop View' : 'Mobile View'}</button>
-              </div>
-
-              <div className='flex space-x-5 justify-around'>
-                <MdArrowBackIos onClick={handlePrev} />
-                <div className='flex space-x-5 my-auto'>
-                  {
-                    cardAPI[projectNum].lap_images.map((items, index) => {
-                      return (
-                        <BsFillCircleFill key={index} className='text-xs' style={{ color: `${imgNum == index ? '#09082E' : 'gray'}` }} />
-                      )
-                    })
-                  }
-                </div>
-                <MdArrowForwardIos onClick={handleNext} />
-              </div>
-            </div>
-
-
-            <div className="flex flex-col justify-start md:w-[50%] p-5 md:p-10">
-              <motion.h5 
-                className="mb-2 text-lg font-bold md:text-xl text-center font-merriweather text-[#09082E]"
-                animate={animateDesc}
-              >
-                {cardAPI[projectNum].title}
-              </motion.h5>
-              <motion.p 
-                className="mb-4 text-sm md:text-base font-roboto font-semibold text-gray-600"
-                animate={animateDesc}
-              >
-                {cardAPI[projectNum].about}
-              </motion.p>
-
-              <div className='flex w-full justify-between'>
-                <div className='flex flex-col items-start w-[50%] rounded-md space-y-4'>
-                  <div className='font-bold text-[#09082E] font-rubik'>
-                    Tools
-                  </div>
-
-                  <motion.div 
-                    className='flex justify-around space-x-2 md:space-x-4'
-                    animate={animateIcons}
-                  >
-                    {
-                      cardAPI[projectNum].logos.map((logo) => {
-                        return (
-                          <>
-                            {logo}
-                          </>
-                        )
-                      })
-                    }
-                  </motion.div>
-                </div>
-
-                <div className='flex flex-col justify-center items-center w-[50%] space-y-4 rounded-md'>
-                  <div className='mx-auto text-center font-bold font-rubik text-[#09082E]'>
-                    Links
-                  </div>
-
-                  <motion.div 
-                    className='flex justify-center space-x-2 md:space-x-4 items-center'
-                    animate={animateIcons}
-                  >
-                    <a className='flex justify-center items-center' rel='noopener' target='_blank' href={cardAPI[projectNum].githubLink}><IoLogoGithub className='md:text-2xl text-gray-600 hover:text-gray-700' /></a>
-                    <a className='flex justify-center items-center' rel='noopener' target='_blank' href={cardAPI[projectNum].link}><BsBoxArrowUpRight className='font-bold text-gray-600 md:text-xl hover:text-gray-700' /></a>
-                  </motion.div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-          <motion.button 
-            className='text-[20px]' onClick={handleProjectNext}
-            animate={animateButton}
-          >
-            <IoIosArrowDroprightCircle />
-          </motion.button>
+        <div className="relative aspect-video overflow-hidden">
+          <img
+            src={lap_images[0]} // Using the first laptop image as thumbnail
+            alt={title}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         </div>
-        <motion.h2 
-          className='font-bold text-gray-700 font-merriweather text-lg'
-          animate={animateSerial}
-        >
-          {projectNum + 1} out of {cardAPI.length}
-        </motion.h2>
-      </div>
-    </ParallaxLayer>
-  )
-}
 
-export default Projects
+        <div className="p-6">
+          <div className="flex flex-wrap gap-2 mb-4">
+            {logos.map((logo, index) => (
+              <span
+                key={index}
+                className="text-xs font-medium px-2 py-1 rounded-full bg-blue-500/20"
+              >
+                {logo}
+              </span>
+            ))}
+          </div>
+
+          <h3 className="text-xl font-bold mb-2">{title}</h3>
+          <p className="text-gray-400 line-clamp-2">{about}</p>
+        </div>
+      </motion.div>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <motion.div
+              className="bg-gray-800 rounded-xl overflow-hidden w-full max-w-4xl relative"
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+            >
+              <button
+                className="absolute top-4 right-4 z-10 bg-gray-900/80 text-white p-2 rounded-full"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsOpen(false);
+                }}
+              >
+                <X size={20} />
+              </button>
+
+              {/* Image Carousel */}
+              <div className="relative aspect-video">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={`${viewMode}-${currentImageIndex}`}
+                    src={images[currentImageIndex]}
+                    alt={`${title} screenshot ${currentImageIndex + 1}`}
+                    className="w-full h-full object-contain bg-gray-900"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                  />
+                </AnimatePresence>
+
+                {/* View mode toggle */}
+                <button
+                  className="absolute top-4 left-4 z-10 bg-gray-900/80 text-white p-2 rounded-full"
+                  onClick={toggleViewMode}
+                >
+                  {viewMode === "laptop" ? (
+                    <Smartphone size={20} />
+                  ) : (
+                    <Laptop size={20} />
+                  )}
+                </button>
+
+                {/* Image navigation */}
+                {images.length > 1 && (
+                  <>
+                    <button
+                      className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-gray-900/80 text-white p-2 rounded-full z-10"
+                      onClick={prevImage}
+                    >
+                      <ChevronLeft size={24} />
+                    </button>
+                    <button
+                      className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-gray-900/80 text-white p-2 rounded-full z-10"
+                      onClick={nextImage}
+                    >
+                      <ChevronRight size={24} />
+                    </button>
+
+                    {/* Image indicators */}
+                    <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                      {images.map((_, index) => (
+                        <button
+                          key={index}
+                          className={`w-2 h-2 rounded-full ${
+                            index === currentImageIndex
+                              ? "bg-white"
+                              : "bg-gray-500"
+                          }`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setCurrentImageIndex(index);
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <div className="p-8">
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {logos.map((logo, index) => (
+                    <span
+                      key={index}
+                      className="text-xs font-medium px-2 py-1 rounded-full bg-blue-500/20"
+                    >
+                      {logo}
+                    </span>
+                  ))}
+                </div>
+
+                <h3 className="text-2xl font-bold mb-4">{title}</h3>
+                <p className="text-gray-300 mb-6">{about}</p>
+
+                <div className="flex gap-4">
+                  <a
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium flex items-center gap-2 transition-colors"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <ExternalLink size={18} />
+                    Live Demo
+                  </a>
+
+                  <a
+                    href={githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-medium flex items-center gap-2 transition-colors"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <Github size={18} />
+                    View Code
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
+const Projects = () => {
+  const [filter, setFilter] = useState("all");
+
+  const filters = [
+    { value: "all", label: "All Projects" },
+    { value: "react", label: "React" },
+    { value: "tailwind", label: "Tailwind CSS" },
+    { value: "javascript", label: "JavaScript" },
+    { value: "html", label: "HTML/CSS" },
+  ];
+
+  // Function to check if a project has a specific technology
+  const hasTechnology = (logoArray, tech) => {
+    // This is a simple way to check if a technology is used in a project
+    // You might need to adapt this based on how your logos are structured
+    return JSON.stringify(logoArray).toLowerCase().includes(tech.toLowerCase());
+  };
+
+  const filteredProjects =
+    filter === "all"
+      ? cardAPI
+      : cardAPI.filter((project) => hasTechnology(project.logos, filter));
+
+  return (
+    <section id="projects" className="py-20 bg-gray-800/50">
+      <div className="container mx-auto px-6">
+        <motion.div
+          className="mb-16 text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">My Projects</h2>
+          <div className="w-20 h-1 bg-blue-500 mx-auto mb-6"></div>
+          <p className="text-gray-400 max-w-2xl mx-auto">
+            Here are some of my recent projects that showcase my skills and
+            experience in building modern web applications.
+          </p>
+        </motion.div>
+
+        <motion.div
+          className="flex justify-center flex-wrap gap-3 mb-10"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          {filters.map((item) => (
+            <motion.button
+              key={item.value}
+              className={`px-4 py-2 rounded-full font-medium transition-colors ${
+                filter === item.value
+                  ? "bg-blue-600 text-white"
+                  : "bg-gray-700 text-gray-300 hover:bg-gray-600"
+              }`}
+              onClick={() => setFilter(item.value)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {item.label}
+            </motion.button>
+          ))}
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredProjects.map((project, index) => (
+            <motion.div
+              key={project.key}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <ProjectCard {...project} />
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Projects;

@@ -1,125 +1,168 @@
-import React, { useEffect, useRef } from 'react'
-import { motion, useAnimation, useInView } from 'framer-motion'
-import { ParallaxLayer } from '@react-spring/parallax'
-import aboutImg from '../assets/about-illustration.png'
-import { SiGithub, SiJavascript, SiFirebase, SiTailwindcss, SiTypescript, SiRedux, SiNodedotjs, SiReact, SiCss3, SiHtml5 } from 'react-icons/si'
-import { TbBrandCpp } from 'react-icons/tb'
+import React from "react";
+import { motion } from "framer-motion";
+import { Code, Briefcase, GraduationCap, Award } from "lucide-react";
 
 const About = () => {
+  const skills = [
+    "React.js",
+    "Next.js",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Tailwind CSS",
+    "Redux",
+    "Node.js",
+    "Git",
+  ];
 
-    const ref = useRef(null);
-    const isInView = useInView(ref , {amount: 0.35, once: true });
-    const animateH1 = useAnimation() ;
-    const animateDiv = useAnimation() ;
-    const animateP = useAnimation() ;
-    const animateIcons = useAnimation() ;
-
-    useEffect(() => {
-        if(isInView){
-            animateH1.start({
-                opacity: 1 ,
-                transition: {
-                    duration: 1.7
-                }
-            })
-            animateDiv.start({
-                x: 0,
-                transition: {
-                    duration: 0.4
-                }
-            })
-            animateP.start({
-                opacity:1,
-                transition: {
-                    duration: 1.2
-                }
-            })
-            animateIcons.start({
-                x: 0,
-                transition: {
-                    duration: 0.4
-                }
-            })
-        }
-        if(!isInView){
-            animateH1.start({
-                opacity: 0
-            })
-            animateDiv.start({
-                x: '-100vw'
-            })
-            animateP.start({
-                opacity: 0
-            })
-            animateIcons.start({
-               x: '100vw' 
-            })
-        }
-    }, [isInView])
-
-    return (
-        <ParallaxLayer
-            className='w-full h-full scroll-smooth'
-            offset={1}
+  return (
+    <section id="about" className="py-20 bg-gray-800/50">
+      <div className="container mx-auto px-6">
+        <motion.div
+          className="mb-16 text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
         >
-            <div className='flex flex-col lg:flex-row justify-between h-[90%] m-auto w-[85%] mt-4 items-center' ref={ref} id='about'>
-                <section className='md:w-1/2 my-auto mx-auto space-y-5'>
-                    <motion.h1
-                        className='text-2xl font-bold md:text-4xl text-[#1c1b46] font-merriweather mx-auto'
-                        animate={animateH1}
-                    >
-                        About Me
-                    </motion.h1>
-                    <motion.div 
-                        className='space-y-2.5 font-roboto text-sm sm:text-[16px] font-semibold'
-                        animate={animateDiv}
-                    >
-                        <p>My name is <span className='bg-gradient-to-b from-orange-700 to-orange-300 font-bold text-[18px] text-transparent bg-clip-text'> Aditya Majhi. </span> I am 19 years old. I live in Bhubaneswar, Odisha, India. I am a self-taught developer.</p>
-                        
-                        <p>Web development has been my main focus. But, I am pretty good in web designing also. I love the process of using and learning new technologies. I enjoy spending time creating and improving websites.</p>
-                        
-                        <p>I use VS-Code as my favorite Code Editor. I have built multiple websites and helped people to create their websites.</p>
-                    </motion.div>
-                </section>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
+          <div className="w-20 h-1 bg-blue-500 mx-auto"></div>
+        </motion.div>
 
-                <section className=' md:w-[70%] lg:w-1/2 my-auto mx-auto'>
-                    <motion.img
-                        src={aboutImg}
-                        className='w-full sm:w-4/5 mx-auto mt-4'
-                        animate={{ y: -6 }}
-                        initial={{ y: 6 }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                    />
-                </section>
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <h3 className="text-2xl font-bold mb-6">Who am I?</h3>
+            <p className="text-gray-300 mb-6">
+              I'm a frontend developer specializing in JavaScript and React.JS,
+              with hands-on experience in building user-friendly web
+              applications. My internships have equipped me with skills in UI
+              development, responsiveness, and API integration.
+            </p>
+            <p className="text-gray-300 mb-6">
+              I take pride in launching successful projects like FitForge, which
+              reached the Top 4 on Product Hunt. I am passionate about web
+              technologies and continuous learning.
+            </p>
+
+            <div className="grid grid-cols-2 gap-6 mt-8">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <Briefcase className="text-blue-500" size={20} />
+                  <h4 className="font-medium">Experience</h4>
+                </div>
+                <p className="text-gray-400">2+ Years</p>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <GraduationCap className="text-blue-500" size={20} />
+                  <h4 className="font-medium">Education</h4>
+                </div>
+                <p className="text-gray-400">B.Sc. Computer Science</p>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <Code className="text-blue-500" size={20} />
+                  <h4 className="font-medium">Projects</h4>
+                </div>
+                <p className="text-gray-400">5+ Completed</p>
+              </div>
+
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2">
+                  <Award className="text-blue-500" size={20} />
+                  <h4 className="font-medium">Achievement</h4>
+                </div>
+                <p className="text-gray-400">Top 4 on Product Hunt</p>
+              </div>
             </div>
+          </motion.div>
 
-            <div className='bg-gray-400 w-[100vw] h-11 absolute bottom-0 flex items-center sm:space-x-6 px-3 justify-center' >
-                <motion.p 
-                    className='text-gray-800 font-semibold font-rubik text-sm sm:text-lg'
-                    animate={animateP}
-                >
-                    My Skills :
-                </motion.p>
+          <motion.div
+            className="bg-gray-800/80 rounded-2xl p-8 backdrop-blur-sm"
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            <h3 className="text-2xl font-bold mb-6">My Skills</h3>
 
-                <motion.div 
-                    className='flex space-x-1.5 sm:space-x-3 text-sm sm:text-[20px] items-center mx-auto w-fit text-gray-700'
-                    animate={animateIcons}
+            <div className="flex flex-wrap gap-3">
+              {skills.map((skill, index) => (
+                <motion.div
+                  key={skill}
+                  className="bg-gray-700/80 text-blue-400 px-4 py-2 rounded-full"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.3, delay: 0.1 * index }}
+                  whileHover={{
+                    y: -5,
+                    backgroundColor: "rgba(59, 130, 246, 0.2)",
+                    transition: { duration: 0.2 },
+                  }}
                 >
-                    <SiJavascript className='rounded-sm' />
-                    <SiHtml5 className='' />
-                    <SiCss3 className='' />
-                    <TbBrandCpp className='' />
-                    <SiReact className='' />
-                    <SiNodedotjs className='' />
-                    <SiRedux className='' />
-                    <SiTypescript className='rounded-sm' />
-                    <SiTailwindcss className='' />
-                    <SiFirebase className='' />
-                    <SiGithub className='' />
+                  {skill}
                 </motion.div>
+              ))}
             </div>
-        </ParallaxLayer>
-    )
-}
 
-export default About
+            <div className="mt-10">
+              <h3 className="text-xl font-bold mb-6">Education</h3>
+              <div className="relative pl-8 pb-10 border-l-2 border-blue-500/30">
+                <div className="absolute left-0 top-1 w-4 h-4 bg-blue-500 rounded-full -translate-x-1/2"></div>
+                <h4 className="text-lg font-medium text-blue-400">
+                  Bachelor's in Computer Science
+                </h4>
+                <p className="text-gray-400">
+                  Orissa University of Agriculture and Technology
+                </p>
+                <p className="text-gray-500">08/2021 - 05/2024</p>
+              </div>
+            </div>
+
+            <div className="">
+              <h3 className="text-xl font-bold mb-6">Work Experience</h3>
+              <div className="space-y-8">
+                <div className="relative pl-8 pb-8 border-l-2 border-blue-500/30">
+                  <div className="absolute left-0 top-1 w-4 h-4 bg-blue-500 rounded-full -translate-x-1/2"></div>
+                  <h4 className="text-lg font-medium text-blue-400">
+                    Frontend Development Contractor
+                  </h4>
+                  <p className="text-gray-400">Finhaat</p>
+                  <p className="text-gray-500">08/2024 - 11/2024</p>
+                </div>
+
+                <div className="relative pl-8 pb-8 border-l-2 border-blue-500/30">
+                  <div className="absolute left-0 top-1 w-4 h-4 bg-blue-500 rounded-full -translate-x-1/2"></div>
+                  <h4 className="text-lg font-medium text-blue-400">
+                    Web Developer Intern
+                  </h4>
+                  <p className="text-gray-400">WeAnalyz</p>
+                  <p className="text-gray-500">07/2023 - 07/2024</p>
+                </div>
+
+                <div className="relative pl-8 border-l-2 border-blue-500/30">
+                  <div className="absolute left-0 top-1 w-4 h-4 bg-blue-500 rounded-full -translate-x-1/2"></div>
+                  <h4 className="text-lg font-medium text-blue-400">
+                    Web Developer Intern
+                  </h4>
+                  <p className="text-gray-400">webautomation.in</p>
+                  <p className="text-gray-500">12/2022 - 01/2023</p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;

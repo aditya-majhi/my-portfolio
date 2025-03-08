@@ -1,116 +1,177 @@
-import { ParallaxLayer } from '@react-spring/parallax'
-import React, { useEffect, useRef } from 'react'
-import BgCard1 from '../assets/circle.png'
-import BgCard2 from '../assets/blob.png'
-import { AiOutlineCheckCircle } from 'react-icons/ai'
-import { useInView, useAnimation, motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Palette,
+  Code,
+  ChevronDown,
+  ChevronUp,
+  X,
+  Smartphone,
+  LayoutGrid,
+  LineChart,
+  Check,
+} from "lucide-react";
 
-const Services = () => {
-
-  const ref = useRef(null);
-  const isInView = useInView(ref, { amount: 0.4, once: true });
-  const animateH1 = useAnimation();
-  const animateSection = useAnimation();
-
-  useEffect(() => {
-    if (isInView) {
-      animateH1.start({
-        opacity: 1,
-        transition: {
-          duration: 1
-        }
-      })
-      animateSection.start({
-        x: 0,
-        transition: {
-          duration: 0.4,
-          bounce: 2
-        }
-      })
-    }
-
-    if (!isInView) {
-      animateH1.start({
-        opacity: 0
-      })
-      animateSection.start({
-        x: '-100vw'
-      })
-    }
-  }, [isInView]);
+const ServiceCard = ({ icon, title, description, price, features }) => {
+  const [expanded, setExpanded] = useState(false);
 
   return (
-    <ParallaxLayer
-      className='bg-[#09082E] w-[100vw] h-[100vh]'
-      offset={2}
+    <motion.div
+      className="bg-gray-800/80 backdrop-blur-sm rounded-xl overflow-hidden"
+      whileHover={{ y: -10, transition: { duration: 0.3 } }}
+      layoutId={`service-card-${title}`}
     >
-      <div className='text-white flex flex-col space-y-6 justify-center w-full h-full' ref={ref} id='services'>
-        <motion.h1
-          className='mt-4 text-2xl md:text-4xl font-bold font-merriweather w-[90%] sm:w-[95%] mx-auto'
-          animate={animateH1}
-        >
-          My Awesome Services
-        </motion.h1>
+      <div className="p-8">
+        <div className="w-16 h-16 bg-blue-500/20 text-blue-500 rounded-lg flex items-center justify-center mb-6">
+          {icon}
+        </div>
 
-        <motion.section
-          className='items-center w-full flex flex-wrap top-1/2 bottom-1/2 justify-center'
-          animate={animateSection}
-        >
-          <div className='flex flex-col items-center shadow-lg shadow-gray-700 w-[275px] sm:w-[315px] lg:w-[350px] h-[200px] sm:h-[210px] rounded-md text-black mx-4 lg:mx-auto my-3' style={{ backgroundImage: `url(${BgCard1})`, backgroundSize: 'cover' }}>
-            <h3 className='text-center mt-2 font-semibold sm:text-xl font-rubik tracking-wide'>Web Development</h3>
-            <h5 className='font-roboto text-center text-sm sm:text-base'>Single Page Website</h5>
-            <hr className='w-[80%] blur-[2px] h-[1px] mx-auto mt-3 border border-black' />
-            <div className='flex items-center w-[80%] mx-auto justify-start mt-4 space-x-2'>
-              <AiOutlineCheckCircle />
-              <p className='font-roboto text-xs sm:text-sm'>Delivered within 10-15 Days</p>
-            </div>
-            <div className='flex items-center w-[80%] mx-auto justify-start mt-1 space-x-2'>
-              <AiOutlineCheckCircle />
-              <p className='font-roboto text-xs sm:text-sm'>Full range of Design & Customization</p>
-            </div>
-            <div className='flex items-center w-[80%] mx-auto justify-start mt-1 space-x-2'>
-              <AiOutlineCheckCircle />
-              <p className='font-roboto text-xs sm:text-sm'>Elaborating Ideas in Discussion</p>
-            </div>
-            <div className='flex items-center w-[80%] mx-auto justify-start mt-1 space-x-2'>
-              <AiOutlineCheckCircle />
-              <p className='font-roboto text-xs sm:text-sm'>Reasonable & flexible price for clients</p>
-            </div>
-          </div>
+        <h3 className="text-xl font-bold mb-3">{title}</h3>
+        <p className="text-gray-400 mb-6">{description}</p>
 
-          <div className='shadow-lg shadow-gray-700 w-[275px] sm:w-[315px] lg:w-[350px] h-[200px] sm:h-[210px] rounded-md text-black mx-4 lg:mx-auto my-3' style={{ backgroundImage: `url(${BgCard2})`, backgroundSize: 'cover' }}>
-            <h3 className='text-center mt-2 font-semibold sm:text-xl font-rubik tracking-wide'>Web Development</h3>
-            <h5 className='font-roboto text-center text-sm sm:text-base'>Multi Page Website</h5>
-            <hr className='w-[80%] blur-[2px] h-[1px] mx-auto mt-3 border border-black' />
-            <div className='flex items-center w-[80%] mx-auto justify-start mt-4 space-x-2'>
-              <AiOutlineCheckCircle />
-              <p className='font-roboto text-xs sm:text-sm'>Delivered within 1 month</p>
-            </div>
-            <div className='flex items-center w-[80%] mx-auto justify-start mt-1 space-x-2'>
-              <AiOutlineCheckCircle />
-              <p className='font-roboto text-xs sm:text-sm'>Full range of Design & Customiozation</p>
-            </div>
-            <div className='flex items-center w-[80%] mx-auto justify-start mt-1 space-x-2'>
-              <AiOutlineCheckCircle />
-              <p className='font-roboto text-xs sm:text-sm'>Elaborating Ideas in Discussion</p>
-            </div>
-            <div className='flex items-center w-[80%] mx-auto justify-start mt-1 space-x-2'>
-              <AiOutlineCheckCircle />
-              <p className='font-roboto text-xs sm:text-sm'>Reasonable & flexible price for clients</p>
-            </div>
-          </div>
-        </motion.section>
-        <motion.div 
-          className='shadow-md w-[275px] sm:w-[315px] lg:w-[350px] h-[100px] sm:h-[120px] rounded-md text-black mx-auto my-3 bg-white flex flex-col justify-center items-center shadow-blue-700'
-          animate={animateSection}
-        >
-          <p className='text-center text-sm mt-3 font-roboto font-semibold'>Already got your website? You can Pay here..</p>
-          <Link to='payments' className='bg-blue-800 text-white mt-2 w-1/2 py-0.5 text-center font-bold font-rubik rounded-sm hover:bg-blue-900'>PAY</Link>
-        </motion.div>
+        <div className="flex justify-between items-center">
+          <motion.button
+            className="text-blue-500 flex items-center gap-1"
+            onClick={() => setExpanded(!expanded)}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            {expanded ? (
+              <>
+                <span>Less info</span>
+                <ChevronUp size={18} />
+              </>
+            ) : (
+              <>
+                <span>More info</span>
+                <ChevronDown size={18} />
+              </>
+            )}
+          </motion.button>
+        </div>
+
+        <AnimatePresence>
+          {expanded && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              <ul className="mt-6 space-y-3">
+                {features.map((feature, index) => (
+                  <li key={index} className="flex items-start gap-2">
+                    <Check
+                      size={18}
+                      className="text-blue-500 mt-1 flex-shrink-0"
+                    />
+                    <span className="text-gray-300">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-    </ParallaxLayer>
-  )
-}
+    </motion.div>
+  );
+};
 
-export default Services
+const Services = () => {
+  const services = [
+    {
+      icon: <Palette size={32} />,
+      title: "Web Design",
+      description:
+        "Modern, responsive web designs that focus on user experience and aesthetics.",
+      features: [
+        "Custom UI/UX Design",
+        "Responsive Design for All Devices",
+        "Interactive Prototypes",
+        "Design System Creation",
+        "Brand Integration",
+        "2 Rounds of Revisions",
+      ],
+    },
+    {
+      icon: <Code size={32} />,
+      title: "Web Development",
+      description:
+        "Full-featured web applications built with modern frameworks and best practices.",
+      features: [
+        "React.js/Next.js Development",
+        "Full Responsive Implementation",
+        "API Integration",
+        "State Management (Redux)",
+        "Performance Optimization",
+        "Basic SEO Setup",
+      ],
+    },
+    {
+      icon: <LayoutGrid size={32} />,
+      title: "UI Component Library",
+      description:
+        "Custom UI component libraries built with React, Tailwind and modern design systems.",
+      features: [
+        "Reusable Component Architecture",
+        "Storybook Documentation",
+        "Accessibility Compliance",
+        "Theme Customization",
+        "Animation Integration",
+        "Detailed Implementation Guide",
+      ],
+    },
+    {
+      icon: <Smartphone size={32} />,
+      title: "Responsive Optimization",
+      description:
+        "Optimize existing websites for perfect display across all devices and screen sizes.",
+      features: [
+        "Mobile-First Approach",
+        "Cross-Browser Compatibility",
+        "Performance Optimization",
+        "Touch-Friendly Interface",
+        "Screen Size Adaptability",
+        "Testing on Multiple Devices",
+      ],
+    },
+  ];
+
+  return (
+    <section id="services" className="py-20">
+      <div className="container mx-auto px-6">
+        <motion.div
+          className="mb-16 text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">My Services</h2>
+          <div className="w-20 h-1 bg-blue-500 mx-auto mb-6"></div>
+          <p className="text-gray-400 max-w-2xl mx-auto">
+            Professional web design and development services tailored to your
+            needs. From concept to deployment, I ensure quality and satisfaction
+            at every step.
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {services.map((service, index) => (
+            <motion.div
+              key={service.title}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <ServiceCard {...service} />
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Services;

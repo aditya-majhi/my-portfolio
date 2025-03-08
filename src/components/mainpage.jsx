@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import Homepage from "./homepage";
-import About from "./about";
+import About from "./about.jsx";
 import Services from "./services";
 import Projects from "./projects";
 import Contact from "./contact";
 import { Parallax } from "@react-spring/parallax";
 import Navbar from "./navbar";
-import Notification from "./notification";
 
 const Mainpage = () => {
   return (
