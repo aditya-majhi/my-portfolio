@@ -85,7 +85,7 @@ const ProjectCard = ({
             exit={{ opacity: 0 }}
           >
             <motion.div
-              className="bg-gray-800 rounded-xl overflow-hidden w-full max-w-4xl relative"
+              className="bg-gray-800 rounded-xl overflow-hidden max-w-4xl relative w-[90%] h-[98vh]"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
@@ -101,7 +101,7 @@ const ProjectCard = ({
               </button>
 
               {/* Image Carousel */}
-              <div className="relative aspect-video">
+              <div className="relative aspect-video h-[57%] m-auto">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={`${viewMode}-${currentImageIndex}`}
