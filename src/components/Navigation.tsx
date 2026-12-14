@@ -6,8 +6,9 @@ import { useState, useEffect } from 'react';
 
 const NAV_ITEMS = [
   { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Education', href: '#education' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -21,7 +22,7 @@ export function Navigation() {
       setScrolled(window.scrollY > 50);
 
       // Keep this in document order so Projects wins after Experience.
-      const sections = ['about', 'experience', 'projects', 'contact'];
+      const sections = ['about', 'experience', 'education', 'projects', 'contact'];
       for (const id of [...sections].reverse()) {
         const el = document.getElementById(id);
         if (el && window.scrollY >= el.offsetTop - 200) {
@@ -87,7 +88,7 @@ export function Navigation() {
                 className="absolute bottom-0 left-0 h-[1px] transition-all duration-300 ease-out"
                 style={{
                   width: activeSection === item.label.toLowerCase() ? '100%' : '0%',
-                  backgroundColor: '#FF4D4F',
+                  backgroundColor: '#C9A96E',
                 }}
               />
             </button>
@@ -96,8 +97,9 @@ export function Navigation() {
 
         {/* Desktop Resume Button */}
         <a
-          href="#contact"
-          onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
+          href="https://drive.google.com/file/d/19pdaPq206WHYC794KPvMmM1SSjmyh1Y_/view?usp=sharing"
+          target="_blank"
+          rel="noreferrer"
           className="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-display uppercase tracking-[0.1em] border transition-all duration-300 hover:border-coral hover:text-coral"
           style={{
             borderColor: 'rgba(255,255,255,0.08)',
@@ -137,10 +139,11 @@ export function Navigation() {
               </button>
             ))}
             <a
-              href="#contact"
-              onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
+              href="https://drive.google.com/file/d/19pdaPq206WHYC794KPvMmM1SSjmyh1Y_/view?usp=sharing"
+              target="_blank"
+              rel="noreferrer"
               className="font-display text-sm uppercase tracking-[0.1em] py-2"
-              style={{ color: '#FF4D4F' }}
+              style={{ color: '#C9A96E' }}
             >
               Resume
             </a>

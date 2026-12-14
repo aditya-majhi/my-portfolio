@@ -44,7 +44,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             className="text-[10px] font-mono uppercase tracking-[0.3em]"
             style={{ color: 'rgba(255,255,255,0.5)' }}
           >
-            Loading
+            Loading Experience
           </span>
           <span
             className="text-[10px] font-mono"
@@ -58,7 +58,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             className="h-full rounded-full transition-all duration-100 ease-out"
             style={{
               width: `${Math.min(progress, 100)}%`,
-              background: 'linear-gradient(90deg, #FF4D4F, #FF8C42)',
+              background: 'linear-gradient(90deg, #C9A96E, #C9A96E)',
             }}
           />
         </div>

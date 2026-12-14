@@ -13,23 +13,23 @@ interface TrailPoint {
   size: number;
 }
 
-// Check if an element or its ancestors have a red/coral background
+// Check if an element or its ancestors have a champagne-gold background
 function hasRedBackground(el: HTMLElement): boolean {
   const cursor = el;
   let current: HTMLElement | null = cursor;
   while (current && current !== document.body) {
     const style = window.getComputedStyle(current);
     const bgColor = style.backgroundColor;
-    // Check for rgba(255, 77, 79, 1) - the coral/red color
+    // Check for the champagne-gold accent background
     if (
-      bgColor.includes('255, 77, 79') ||
-      bgColor.includes('rgb(255, 77, 79)') ||
-      bgColor === 'rgb(255, 77, 79)'
+      bgColor.includes('201, 169, 110') ||
+      bgColor.includes('rgb(201, 169, 110)') ||
+      bgColor === 'rgb(201, 169, 110)'
     ) {
       return true;
     }
-    // Check computed color for the #FF4D4F hex
-    if (bgColor.includes('ff4d4f') || bgColor.includes('FF4D4F')) {
+    // Check computed color for the champagne-gold hex
+    if (bgColor.includes('c9a96e') || bgColor.includes('C9A96E')) {
       return true;
     }
     current = current.parentElement;
@@ -49,8 +49,8 @@ export function CustomCursor() {
   const rafRef = useRef<number>(0);
 
   // Determine if cursor should use light color (on red background) or dark color
-  const accentColor = isOnRed ? '#ffffff' : '#FF4D4F';
-  const trailColor = isOnRed ? [255, 255, 255] : [255, 77, 79];
+  const accentColor = isOnRed ? '#ffffff' : '#C9A96E';
+  const trailColor = isOnRed ? [255, 255, 255] : [201, 169, 110];
 
   // Track mouse position with smooth trailing
   useEffect(() => {
@@ -93,7 +93,7 @@ export function CustomCursor() {
         else if (href.includes('#contact') || href.includes('contact')) setCursorText('TALK');
         else setCursorText('OPEN');
       } else if (btn) {
-        const text = btn.textContent?.trim().toUpperCase().slice(0, 8) || 'CLICK';
+        const text = btn.textContent?.trim().toUpperCase() || 'CLICK';
         setCursorText(text);
       } else if (hoverTarget?.dataset.cursorText) {
         setCursorText(hoverTarget.dataset.cursorText || 'VIEW');
@@ -219,7 +219,7 @@ export function CustomCursor() {
             width: dotSize,
             height: dotSize,
             backgroundColor: isHovering ? accentColor : 'rgba(255,255,255,0.9)',
-            boxShadow: isHovering ? `0 0 12px ${isOnRed ? 'rgba(255,255,255,0.6)' : 'rgba(255,77,79,0.6)'}` : 'none',
+            boxShadow: isHovering ? `0 0 12px ${isOnRed ? 'rgba(255,255,255,0.6)' : 'rgba(201,169,110,0.6)'}` : 'none',
           }}
         />
       </div>
@@ -306,7 +306,7 @@ export function CustomCursor() {
             top: mousePos.y,
             width: 0,
             height: 0,
-            border: `1px solid ${isOnRed ? 'rgba(255,255,255,0.4)' : 'rgba(255,77,79,0.4)'}`,
+            border: `1px solid ${isOnRed ? 'rgba(255,255,255,0.4)' : 'rgba(201,169,110,0.4)'}`,
             transform: 'translate(-50%, -50%)',
             animation: 'rippleExpand 0.5s ease-out forwards',
           }}

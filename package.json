@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "vite --host",
+    "server:dev": "tsx server/index.ts",
+    "server:start": "tsx server/index.ts",
     "build": "vite build",
     "start": "vite --host",
     "preview": "vite preview --host",
@@ -17,14 +19,17 @@
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
     "@radix-ui/react-tooltip": "^1.2.8",
+    "@types/express": "^5.0.6",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "express": "^5.3.0",
     "lucide-react": "^0.453.0",
     "next-themes": "^0.4.6",
     "react": "^19.2.1",
     "react-dom": "^19.2.1",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.3.1",
+    "tsx": "^4.23.15",
     "wouter": "^3.3.5"
   },
   "devDependencies": {

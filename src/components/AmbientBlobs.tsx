@@ -14,7 +14,7 @@ export function AmbientBlobs() {
           height: '600px',
           right: '-200px',
           top: '10%',
-          background: 'radial-gradient(circle, rgba(255, 77, 79, 0.06) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(201, 169, 110, 0.06) 0%, transparent 70%)',
         }}
       />
       {/* Purple blob - mid left */}
@@ -25,7 +25,7 @@ export function AmbientBlobs() {
           height: '500px',
           left: '-150px',
           top: '40%',
-          background: 'radial-gradient(circle, rgba(255, 140, 66, 0.05) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(201, 169, 110, 0.05) 0%, transparent 70%)',
           animationDelay: '2s',
         }}
       />
@@ -37,7 +37,7 @@ export function AmbientBlobs() {
           height: '400px',
           right: '-100px',
           bottom: '20%',
-          background: 'radial-gradient(circle, rgba(255, 77, 79, 0.04) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(201, 169, 110, 0.04) 0%, transparent 70%)',
           animationDelay: '4s',
         }}
       />
@@ -49,7 +49,7 @@ export function AmbientBlobs() {
           height: '350px',
           left: '30%',
           top: '60%',
-          background: 'radial-gradient(circle, rgba(255, 140, 66, 0.04) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(201, 169, 110, 0.04) 0%, transparent 70%)',
           animationDelay: '1s',
         }}
       />

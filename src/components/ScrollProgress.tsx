@@ -25,7 +25,7 @@ export function ScrollProgress() {
         className="absolute top-0 left-0 w-full rounded-full transition-all duration-150 ease-out"
         style={{
           height: `${progress}%`,
-          background: 'linear-gradient(180deg, #FF4D4F, #FF8C42)',
+          background: 'linear-gradient(180deg, #C9A96E, #C9A96E)',
         }}
       />
     </div>

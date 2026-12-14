@@ -25,7 +25,7 @@ export function Footer() {
       {/* Large marquee text */}
       <div className="overflow-hidden">
         <Marquee
-          text="REACT  •  TYPESCRIPT  •  NEXT.JS  •  NODE.JS  •  FLASK  •  REDUX  •  MONGODB  •  POSTGRESQL  •  TAILWIND CSS  •  PYTHON"
+          text="TYPESCRIPT  •  PYTHON  •  JAVASCRIPT  •  EXPRESS.JS  •  FLASK  •  PRISMA  •  POSTGRESQL  •  GIT  •  DOCKER  •  LANGGRAPH  •  RAG  •  VECTOR DB"
           className="font-display text-[clamp(5rem,12vw,12rem)] font-bold uppercase tracking-[-0.03em] opacity-[0.04]"
           speed={45}
         />

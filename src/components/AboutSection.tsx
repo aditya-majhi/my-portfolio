@@ -33,10 +33,10 @@ function ServiceCard({ service, index }: { service: typeof SERVICES[0]; index: n
       }}
     >
       {/* Subtle inner glow on hover */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: 'radial-gradient(ellipse at top left, rgba(255,77,79,0.04) 0%, transparent 60%)' }} />
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: 'radial-gradient(ellipse at top left, rgba(201,169,110,0.04) 0%, transparent 60%)' }} />
 
       <div className="relative z-10">
-        <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] mb-4" style={{ color: '#FF4D4F' }}>
+        <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] mb-4" style={{ color: '#C9A96E' }}>
           {service.title}
         </h3>
         <h4 className="font-display text-xl lg:text-2xl font-bold text-white mb-5 leading-tight">
@@ -83,7 +83,7 @@ export function AboutSection() {
             transition: 'all 0.8s ease-out',
           }}
         >
-          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#FF4D4F' }} />
+          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#C9A96E' }} />
           <span className="font-mono text-[11px] uppercase tracking-[0.3em]" style={{ color: 'rgba(255,255,255,0.35)' }}>
             About Me
           </span>
@@ -101,7 +101,7 @@ export function AboutSection() {
           </div>
           <div className="lg:col-span-3">
             <p className="text-xl lg:text-2xl leading-relaxed text-white font-light tracking-[-0.01em]">
-              Built production-grade web platforms as a <span style={{ color: '#FF4D4F' }}>FullStack Developer</span> freelancer at MindCraft. 
+              Built production-grade web platforms as a <span style={{ color: '#C9A96E' }}>FullStack Developer</span> freelancer at MindCraft. 
               Passionate about crafting seamless user experiences and architecting robust systems.{' '}
               <em className="not-italic" style={{ color: 'rgba(255,255,255,0.5)', fontStyle: 'italic' }}>
               Clean code, better products.

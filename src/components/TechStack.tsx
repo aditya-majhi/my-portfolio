@@ -7,7 +7,8 @@ import { useScrollReveal } from '@/hooks/useScrollReveal';
 const TECH_STACK = [
   'React.js', 'Next.js', 'TypeScript', 'JavaScript', 'Redux', 'Tailwind CSS',
   'Material UI', 'ShadCN', 'Node.js', 'Express.js', 'Flask', 'Python',
-  'MongoDB', 'PostgreSQL', 'SQL', 'Git', 'HTML', 'CSS', 'C++', 'Manifest V3',
+  'Prisma', 'MongoDB', 'PostgreSQL', 'SQL', 'Git', 'Docker', 'HTML', 'CSS',
+  'C++', 'Manifest V3', 'LangGraph', 'RAG', 'Vector DB',
 ];
 
 function SkillPill({ name, index }: { name: string; index: number }) {
@@ -40,7 +41,7 @@ export function TechStack() {
       <div className="max-w-5xl mx-auto">
         {/* Section label */}
         <div className="flex items-center gap-4 mb-6">
-          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#FF4D4F' }} />
+          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#C9A96E' }} />
           <span className="font-mono text-[11px] uppercase tracking-[0.3em]" style={{ color: 'rgba(255,255,255,0.35)' }}>
             Technologies
           </span>

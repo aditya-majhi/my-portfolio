@@ -47,10 +47,9 @@ export function ParticleCanvas() {
     const particles: Particle[] = [];
 
     const colors: Array<[number, number, number]> = [
-      [255, 77, 79],    // coral
-      [255, 140, 66],   // amber
-      [255, 112, 80],   // coral-amber blend
-      [240, 100, 60],   // warm coral
+      [201, 169, 110],  // champagne gold
+      [229, 201, 140],  // light gold
+      [180, 145, 80],   // deep gold
     ];
 
     for (let i = 0; i < particleCount; i++) {

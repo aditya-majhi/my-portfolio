@@ -40,8 +40,8 @@ function MagneticButton({ children, href }: { children: React.ReactNode; href: s
       className="inline-flex items-center gap-3 px-10 py-5 rounded-full font-display text-sm uppercase tracking-[0.15em] transition-all duration-200 active:scale-[0.97] hover:shadow-lg"
       style={{
         transform: `translate(${offset.x}px, ${offset.y}px)`,
-        backgroundColor: '#FF4D4F',
-        color: '#ffffff',
+        backgroundColor: '#C9A96E',
+        color: '#000000',
       }}
     >
       {children}
@@ -58,7 +58,7 @@ export function ContactSection() {
       <div
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(255,77,79,0.04) 0%, transparent 60%)',
+          background: 'radial-gradient(circle, rgba(201,169,110,0.04) 0%, transparent 60%)',
           filter: 'blur(80px)',
         }}
       />
@@ -74,7 +74,7 @@ export function ContactSection() {
       >
         {/* Section label */}
         <div className="flex items-center justify-center gap-4 mb-8">
-          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#FF4D4F' }} />
+          <div className="w-2 h-2 rounded-full" style={{ backgroundColor: '#C9A96E' }} />
           <span className="font-mono text-[11px] uppercase tracking-[0.3em]" style={{ color: 'rgba(255,255,255,0.35)' }}>
             Get In Touch
           </span>
@@ -83,7 +83,7 @@ export function ContactSection() {
         {/* Large heading */}
         <h2 className="font-display text-[clamp(4rem,14vw,12rem)] font-bold leading-[0.85] tracking-[-0.04em] mb-12">
           <span className="block text-white">LET'S</span>
-          <span className="block" style={{ color: '#FF4D4F' }}>BUILD.</span>
+          <span className="block" style={{ color: '#C9A96E' }}>BUILD.</span>
         </h2>
 
         <p className="text-base lg:text-lg mb-16 max-w-md mx-auto" style={{ color: 'rgba(255,255,255,0.4)' }}>
