@@ -121,12 +121,6 @@ export function ContactSection() {
           </a>
         </div>
 
-        <div className="mb-12">
-          <span className="font-mono text-xs tracking-wider" style={{ color: 'rgba(255,255,255,0.2)' }}>
-            +91 8260930315
-          </span>
-        </div>
-
         {/* Social links */}
         <div className="flex items-center justify-center gap-8">
           {[
